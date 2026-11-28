@@ -7,6 +7,7 @@ import com.recurringflex.subscription.model.Subscription;
 import com.recurringflex.subscription.model.SubscriptionStatus;
 import com.recurringflex.subscription.repository.PlanRepository;
 import com.recurringflex.subscription.repository.SubscriptionRepository;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -24,6 +25,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.argThat;
+import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -46,6 +48,11 @@ class SubscriptionServiceTest {
 
     @InjectMocks
     private SubscriptionService service;
+
+    @BeforeEach
+    void setUp() {
+        lenient().when(paymentClient.chargePayment(any())).thenReturn(Map.of("status", "SUCCESS"));
+    }
 
     @Test
     void activationCreatesActiveSubscriptionAndChargesPayment() {

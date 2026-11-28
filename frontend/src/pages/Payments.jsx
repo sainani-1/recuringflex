@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext.jsx'
 
 export default function Payments() {
   const { user } = useAuth()
-  const canManage = true
+  const canManage = user?.role === 'ADMIN'
   const [payments, setPayments] = useState([])
   const [userMap, setUserMap] = useState({})
   const [error, setError] = useState('')

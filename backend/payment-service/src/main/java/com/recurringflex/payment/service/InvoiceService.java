@@ -21,7 +21,11 @@ public class InvoiceService {
             return null;
         }
         String reference = payment.getReferenceId() != null ? payment.getReferenceId() : "PMT-" + payment.getId();
-        Invoice invoice = new Invoice("INV-" + reference, payment.getId(), payment.getUserId(),
+        String invoiceNumber = "INV-" + reference;
+        if (invoiceRepository.findByInvoiceNumber(invoiceNumber).isPresent()) {
+            invoiceNumber = invoiceNumber + "-" + System.currentTimeMillis();
+        }
+        Invoice invoice = new Invoice(invoiceNumber, payment.getId(), payment.getUserId(),
                 payment.getAmount(), payment.getCurrency(), "PAID");
         return invoiceRepository.save(invoice);
     }

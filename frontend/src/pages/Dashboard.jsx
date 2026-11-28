@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext.jsx'
 
 export default function Dashboard() {
   const { user } = useAuth()
-  const canManage = true
+  const canManage = user?.role === 'ADMIN'
   const [stats, setStats] = useState({ active: 0, expired: 0, cancelled: 0, total: 0 })
   const [revenue, setRevenue] = useState(0)
   const [recentSubs, setRecentSubs] = useState([])

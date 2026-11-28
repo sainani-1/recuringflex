@@ -3,8 +3,8 @@ com\recurringflex\user\model\UserResponse.class
 com\recurringflex\user\UserServiceApplication.class
 com\recurringflex\user\security\JwtAuthFilter.class
 com\recurringflex\user\repository\UserRepository.class
-com\recurringflex\user\service\AdminAccountSeeder.class
 com\recurringflex\user\security\JwtUtil.class
+com\recurringflex\user\service\AdminAccountSeeder.class
 com\recurringflex\user\security\SecurityConfig.class
 com\recurringflex\user\model\AuthResponse.class
 com\recurringflex\user\service\UserService.class

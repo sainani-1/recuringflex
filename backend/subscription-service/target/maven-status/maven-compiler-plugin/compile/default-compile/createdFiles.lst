@@ -10,8 +10,8 @@ com\recurringflex\subscription\service\PlanService.class
 com\recurringflex\subscription\service\SubscriptionService.class
 com\recurringflex\subscription\client\PaymentClientFallback$1.class
 com\recurringflex\subscription\security\JwtAuthFilter.class
-com\recurringflex\subscription\repository\SubscriptionRepository.class
 com\recurringflex\subscription\model\SubscriptionStatus.class
+com\recurringflex\subscription\repository\SubscriptionRepository.class
 com\recurringflex\subscription\security\SecurityConfig.class
 com\recurringflex\subscription\security\JwtUtil.class
 com\recurringflex\subscription\service\PlanDataSeeder.class

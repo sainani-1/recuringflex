@@ -5,7 +5,7 @@ import PaymentModal from '../components/PaymentModal.jsx'
 
 export default function Subscriptions() {
   const { user } = useAuth()
-  const canManage = true
+  const canManage = user?.role === 'ADMIN'
   const [subscriptions, setSubscriptions] = useState([])
   const [users, setUsers] = useState([])
   const [plans, setPlans] = useState([])

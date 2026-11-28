@@ -16,7 +16,7 @@ const emptyForm = {
 
 export default function Plans() {
   const { user } = useAuth()
-  const canManage = true
+  const canManage = user?.role === 'ADMIN'
   const [plans, setPlans] = useState([])
   const [showForm, setShowForm] = useState(false)
   const [error, setError] = useState('')

@@ -44,7 +44,7 @@ public class SubscriptionService {
         }
 
         Map<String, Object> user = userClient.getUserById(userId);
-        if (user == null || user.get("id") == null) {
+        if (user == null || user.get("id") == null || "unknown".equalsIgnoreCase(String.valueOf(user.get("username")))) {
             throw new RuntimeException("User not found with id: " + userId);
         }
 
@@ -97,15 +97,24 @@ public class SubscriptionService {
     }
 
     private void chargeForSubscription(Subscription subscription, String description) {
+        String referenceId = subscription.getRenewalCount() == 0
+                ? "SUB-" + subscription.getId()
+                : "SUB-" + subscription.getId() + "-R" + subscription.getRenewalCount();
         Map<String, Object> paymentRequest = Map.of(
                 "userId", subscription.getUserId(),
                 "amount", subscription.getPlan().getPrice().doubleValue(),
                 "currency", "USD",
                 "method", "MOCK_CARD",
                 "description", description,
-                "referenceId", "SUB-" + subscription.getId()
+                "referenceId", referenceId
         );
         Map<String, Object> paymentResult = paymentClient.chargePayment(paymentRequest);
+        if (paymentResult != null && !"SUCCESS".equals(paymentResult.get("status"))) {
+            String message = paymentResult.get("message") != null
+                    ? String.valueOf(paymentResult.get("message"))
+                    : "Payment authorization failed";
+            throw new RuntimeException("Payment authorization failed: " + message);
+        }
         log.info("Payment result for subscription {}: {}", subscription.getId(), paymentResult);
     }
 

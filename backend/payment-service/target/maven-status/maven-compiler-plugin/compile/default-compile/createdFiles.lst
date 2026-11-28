@@ -1,7 +1,7 @@
 com\recurringflex\payment\security\SecurityConfig.class
-com\recurringflex\payment\service\PaymentService.class
 com\recurringflex\payment\model\Payment.class
 com\recurringflex\payment\security\JwtUtil.class
+com\recurringflex\payment\service\PaymentService.class
 com\recurringflex\payment\repository\PaymentRepository.class
 com\recurringflex\payment\security\JwtAuthFilter.class
 com\recurringflex\payment\controller\PaymentController.class
